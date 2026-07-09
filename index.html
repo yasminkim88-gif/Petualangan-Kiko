@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Matematika Kiko si Kancil 🦌</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for friendly, playful rounded typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .title-font {
+            font-family: 'Fredoka One', cursive;
+        }
+        /* Playful animations */
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-slow {
+            animation: bounce-slow 2s infinite ease-in-out;
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        .animate-wiggle {
+            animation: wiggle 0.5s infinite ease-in-out;
+        }
+        /* Forest background gradient pattern */
+        .forest-bg {
+            background-color: #eefbf4;
+            background-image: radial-gradient(#d1fae5 1.5px, transparent 1.5px), radial-gradient(#d1fae5 1.5px, #eefbf4 1.5px);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+        }
+    </style>
+</head>
+<body class="forest-bg min-h-screen flex flex-col items-center justify-between p-4 overflow-x-hidden">
+
+    <!-- Sound toggler and star counter header -->
+    <header class="w-full max-w-md bg-white/90 backdrop-blur rounded-3xl p-4 shadow-lg border-4 border-green-400 flex justify-between items-center z-10">
+        <button id="soundToggleBtn" onclick="toggleMute()" class="bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-bold p-3 rounded-2xl flex items-center gap-2 transition active:scale-95 border-2 border-yellow-400 text-sm">
+            <span id="soundIcon">🔊</span> <span class="hidden sm:inline">Suara: Aktif</span>
+        </button>
+        <div class="flex items-center gap-2 bg-amber-50 px-4 py-2 rounded-2xl border-2 border-amber-300">
+            <span class="text-2xl animate-pulse">🌟</span>
+            <span class="font-bold text-amber-800 text-lg">Bintang: <span id="starCounter" class="title-font text-2xl text-amber-500">0</span></span>
+        </div>
+    </header>
+
+    <!-- Main Interactive Playground Area -->
+    <main class="w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border-8 border-green-500 my-4 flex-grow flex flex-col justify-between relative overflow-hidden min-h-[500px]">
+        
+        <!-- Beautiful Background Sun & Clouds for Kids-friendly ambiance -->
+        <div class="absolute -top-10 -left-10 w-32 h-32 bg-yellow-200 rounded-full blur-xl opacity-50 pointer-events-none"></div>
+        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-emerald-100 rounded-full blur-xl opacity-60 pointer-events-none"></div>
+
+        <!-- Confetti Canvas -->
+        <canvas id="confettiCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+        <!-- SCREEN 1: WELCOME AND NAME INPUT -->
+        <div id="welcomeScreen" class="flex flex-col items-center justify-center flex-grow py-4 gap-6 z-10">
+            <!-- Kiko Avatar -->
+            <div class="relative animate-bounce-slow flex flex-col items-center">
+                <!-- Cute SVG Deer (Kiko si Kancil) -->
+                <svg class="w-32 h-32" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="110" r="70" fill="#E28743"/>
+                    <!-- Ears -->
+                    <path d="M50 60C50 30 80 40 80 60C80 80 50 90 50 60Z" fill="#C3571C"/>
+                    <path d="M150 60C150 30 120 40 120 60C120 80 150 90 150 60Z" fill="#C3571C"/>
+                    <path d="M55 60C55 40 75 45 75 60C75 75 55 80 55 60Z" fill="#F3A96C"/>
+                    <path d="M145 60C145 40 125 45 125 60C125 75 145 80 145 60Z" fill="#F3A96C"/>
+                    <!-- Antlers (Tanduk Kecil Kancil) -->
+                    <path d="M85 45L75 20M85 35L95 25" stroke="#8B4513" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M115 45L125 20M115 35L105 25" stroke="#8B4513" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Cheeks -->
+                    <circle cx="65" cy="130" r="10" fill="#FF8A8A"/>
+                    <circle cx="135" cy="130" r="10" fill="#FF8A8A"/>
+                    <!-- Eyes -->
+                    <circle cx="75" cy="105" r="12" fill="#2D2D2D"/>
+                    <circle cx="125" cy="105" r="12" fill="#2D2D2D"/>
+                    <circle cx="78" cy="101" r="4" fill="white"/>
+                    <circle cx="128" cy="101" r="4" fill="white"/>
+                    <!-- Snout -->
+                    <ellipse cx="100" cy="135" rx="35" ry="25" fill="#FFE5B4"/>
+                    <ellipse cx="100" cy="125" rx="10" ry="7" fill="#2D2D2D"/>
+                    <path d="M100 132V145" stroke="#2D2D2D" stroke-width="3"/>
+                    <path d="M92 142C95 145 100 145 100 145C100 145 105 145 108 142" stroke="#2D2D2D" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Little Star Mark on Forehead -->
+                    <path d="M100 62L103 70H111L105 75L107 83L100 78L93 83L95 75L89 70H97L100 62Z" fill="#FFF275"/>
+                </svg>
+                <div class="absolute -bottom-2 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full border-2 border-white shadow shadow-emerald-700">KIKO</div>
+            </div>
+
+            <!-- Kiko's Friendly Speech Bubble -->
+            <div class="bg-emerald-50 rounded-2xl p-4 border-2 border-emerald-300 text-emerald-900 text-center relative max-w-sm">
+                <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-full w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-b-[12px] border-b-emerald-300"></div>
+                <div class="absolute top-1 left-1/2 transform -translate-x-1/2 -translate-y-full w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-b-[10px] border-b-emerald-50"></div>
+                <p class="text-base font-semibold leading-relaxed">
+                    Halo adik pintar! 🦌✨ Lompat-lompat gembira, yey! Kiko si Kancil di sini! Kiko mau mengajak kamu jalan-jalan di <strong class="text-emerald-700">Hutan Cerita</strong> sambil bermain matematika yang seruuu sekali! <br><br>
+                    Siapa sih nama adik hebat hari ini? Tulis di bawah yuk! 👇
+                </p>
+            </div>
+
+            <!-- Input area for kid's name -->
+            <div class="w-full flex flex-col gap-3">
+                <input type="text" id="playerNameInput" placeholder="Ketik nama indahmu di sini..." class="w-full p-4 rounded-2xl border-4 border-emerald-300 focus:border-emerald-500 outline-none text-center font-bold text-emerald-800 text-lg shadow-inner bg-yellow-50/50">
+                <button onclick="startGame()" class="w-full bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-500 hover:to-green-600 text-white font-bold text-xl py-4 px-6 rounded-2xl shadow-lg border-b-4 border-green-700 transform active:scale-95 transition title-font flex justify-center items-center gap-2">
+                    Mulai Petualangan! 🪵🐾
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: GAMEPLAY (THE ADVENTURE) -->
+        <div id="gameplayScreen" class="hidden flex flex-col justify-between flex-grow gap-4 z-10">
+            <!-- Level Indicator Badge -->
+            <div class="flex justify-between items-center">
+                <span id="levelBadge" class="bg-green-100 text-green-700 font-bold px-4 py-1.5 rounded-full border border-green-300 text-sm">Cerita Ke-1</span>
+                <!-- Sound cue trigger badge -->
+                <span class="animate-bounce text-sm">🐾 Kemari yuk!</span>
+            </div>
+
+            <!-- Mini Kiko & Character dialog -->
+            <div class="flex items-start gap-3 bg-emerald-50 p-3 rounded-2xl border-2 border-emerald-200">
+                <!-- SVG Avatar Mini -->
+                <div class="flex-shrink-0 animate-bounce-slow">
+                    <svg class="w-14 h-14" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="110" r="70" fill="#E28743"/>
+                        <path d="M50 60C50 30 80 40 80 60C80 80 50 90 50 60Z" fill="#C3571C"/>
+                        <path d="M150 60C150 30 120 40 120 60C120 80 150 90 150 60Z" fill="#C3571C"/>
+                        <circle cx="65" cy="130" r="10" fill="#FF8A8A"/>
+                        <circle cx="135" cy="130" r="10" fill="#FF8A8A"/>
+                        <circle cx="75" cy="105" r="12" fill="#2D2D2D"/>
+                        <circle cx="125" cy="105" r="12" fill="#2D2D2D"/>
+                        <ellipse cx="100" cy="135" rx="35" ry="25" fill="#FFE5B4"/>
+                        <ellipse cx="100" cy="125" rx="10" ry="7" fill="#2D2D2D"/>
+                    </svg>
+                </div>
+                <!-- Mini speech -->
+                <div class="text-sm text-emerald-900 font-semibold leading-relaxed">
+                    <p id="kikoDialogue">Halo teman baru! Kiko sedang berjalan...</p>
+                </div>
+            </div>
+
+            <!-- Counting Arena: Concrete Visuals -->
+            <div class="my-2 bg-amber-50/60 rounded-3xl p-4 border-2 border-dashed border-amber-300 flex flex-col items-center justify-center gap-3">
+                <p class="text-xs text-amber-800 font-bold tracking-wide uppercase">👇 Sentuh/Klik Benda Untuk Membantu Menghitung!</p>
+                
+                <div class="flex flex-wrap items-center justify-center gap-4 w-full">
+                    <!-- First Set of Emojis -->
+                    <div id="setA" class="flex flex-wrap justify-center gap-2 bg-white/80 p-3 rounded-2xl border-2 border-amber-200 shadow-sm min-h-[70px] min-w-[80px]">
+                        <!-- Populated dynamically -->
+                    </div>
+                    
+                    <!-- Plus Math Symbol -->
+                    <div class="text-3xl font-bold text-amber-500 animate-pulse title-font">➕</div>
+                    
+                    <!-- Second Set of Emojis -->
+                    <div id="setB" class="flex flex-wrap justify-center gap-2 bg-white/80 p-3 rounded-2xl border-2 border-amber-200 shadow-sm min-h-[70px] min-w-[80px]">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+                
+                <!-- Helper text displaying the current custom tap counter -->
+                <div id="countHelperText" class="text-sm font-bold text-amber-700 bg-amber-100/80 px-3 py-1 rounded-full min-h-[28px]">
+                    Ketuk benda di atas untuk berhitung bersama Kiko!
+                </div>
+            </div>
+
+            <!-- Kid-friendly Large Multi-choice Buttons -->
+            <div class="flex flex-col gap-3">
+                <p class="text-center font-bold text-gray-700 text-sm">Berapakah jumlah semuanya ya? 🤔 Pilih jawabannya:</p>
+                <div id="choicesContainer" class="grid grid-cols-3 gap-3">
+                    <!-- Populated dynamically with 3 large buttons -->
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: FEEDBACK (CORRECT/WRONG POP-UPS) -->
+        <div id="feedbackScreen" class="hidden flex flex-col items-center justify-center flex-grow py-4 gap-6 z-10 text-center">
+            <div id="feedbackEmoji" class="text-7xl animate-bounce">🌟</div>
+            <h2 id="feedbackTitle" class="title-font text-3xl text-emerald-600">Yey! Benar Sekali!</h2>
+            
+            <!-- Dynamic character narrative message -->
+            <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 max-w-sm text-amber-900 font-semibold text-base leading-relaxed shadow-sm">
+                <p id="feedbackText">Wah, kamu pintar sekali membantu teman kita!</p>
+            </div>
+
+            <!-- Action Button to continue -->
+            <button id="feedbackActionBtn" onclick="nextAction()" class="w-full bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-amber-950 font-bold text-xl py-4 px-6 rounded-2xl shadow-lg border-b-4 border-amber-700 transform active:scale-95 transition title-font flex justify-center items-center gap-2">
+                Lanjut Berpetualang! 🚀
+            </button>
+        </div>
+
+        <!-- SCREEN 4: FINAL VICTORY & BADGE -->
+        <div id="victoryScreen" class="hidden flex flex-col items-center justify-center flex-grow py-4 gap-6 z-10 text-center">
+            <div class="relative">
+                <span class="text-8xl">🏆</span>
+                <span class="absolute -top-2 -right-2 text-4xl animate-spin">🌟</span>
+            </div>
+            
+            <h2 class="title-font text-3xl text-yellow-600">HEBAT! KAU JUARANYA!</h2>
+            
+            <!-- Achievement Card -->
+            <div class="bg-gradient-to-b from-yellow-50 to-amber-50 rounded-3xl p-6 border-4 border-yellow-400 max-w-sm shadow-md flex flex-col items-center gap-3">
+                <p class="text-sm font-bold text-amber-700 uppercase tracking-widest">Sertifikat Petualang Hebat</p>
+                <p class="text-xl font-bold text-amber-900">Selamat, <span id="finalPlayerName" class="underline decoration-yellow-400">Pahlawan</span>! 🎉</p>
+                <p class="text-sm font-medium text-amber-800 leading-relaxed">
+                    Kamu berhasil membantu semua hewan di Hutan Cerita dengan menjawab semua penjumlahan matematika! Kiko bangga sekali padamu! 🦌💕
+                </p>
+                <div class="flex items-center justify-center gap-1 bg-amber-200/50 px-4 py-2 rounded-full border border-amber-300 mt-2">
+                    <span class="text-xl">🌟</span>
+                    <span class="text-lg font-bold text-amber-900">Mengumpulkan 5 Bintang Kejora!</span>
+                </div>
+            </div>
+
+            <!-- Play Again Button -->
+            <button onclick="resetGame()" class="w-full bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-500 hover:to-green-600 text-white font-bold text-lg py-4 px-6 rounded-2xl shadow-lg border-b-4 border-green-700 transform active:scale-95 transition title-font flex justify-center items-center gap-2">
+                Main Lagi Dari Awal! 🔄
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer credits -->
+    <footer class="w-full max-w-md text-center py-2 text-emerald-800 font-bold text-xs opacity-80 flex flex-col items-center gap-1">
+        <p>🐾 Dibuat dengan cinta bersama Kiko si Kancil &copy; 2026 🌳</p>
+        <div class="flex gap-2 text-lg">
+            <span>🦁</span><span>🐯</span><span>🦊</span><span>🐰</span><span>🐨</span>
+        </div>
+    </footer>
+
+    <!-- AUDIO SYNTHESIS & CORE JAVASCRIPT GAME LOGIC -->
+    <script>
+        // Sound configuration
+        let isMuted = false;
+        let audioCtx = null;
+
+        // Initialize Audio Context on user interaction to comply with browser safety
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function toggleMute() {
+            initAudio();
+            isMuted = !isMuted;
+            const soundIcon = document.getElementById('soundIcon');
+            const soundToggleBtn = document.getElementById('soundToggleBtn');
+            if (isMuted) {
+                soundIcon.textContent = '🔇';
+                soundToggleBtn.classList.remove('bg-yellow-100', 'border-yellow-400');
+                soundToggleBtn.classList.add('bg-gray-100', 'border-gray-400', 'text-gray-500');
+                soundToggleBtn.querySelector('span:nth-child(2)').textContent = 'Suara: Mati';
+            } else {
+                soundIcon.textContent = '🔊';
+                soundToggleBtn.classList.remove('bg-gray-100', 'border-gray-400', 'text-gray-500');
+                soundToggleBtn.classList.add('bg-yellow-100', 'border-yellow-400', 'text-yellow-700');
+                soundToggleBtn.querySelector('span:nth-child(2)').textContent = 'Suara: Aktif';
+                // Play test chirp
+                playTone(523.25, 0.1, 'sine');
+            }
+        }
+
+        // Play synthetic tones for retro kid-game vibe
+        function playTone(freq, duration, type = 'sine') {
+            if (isMuted) return;
+            initAudio();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.log("Audio play blocked or failed", e);
+            }
+        }
+
+        // Custom Sound Melodies
+        function playWinSound() {
+            // Happy ascending major arpeggio
+            setTimeout(() => playTone(261.63, 0.15, 'triangle'), 0); // C4
+            setTimeout(() => playTone(329.63, 0.15, 'triangle'), 150); // E4
+            setTimeout(() => playTone(392.00, 0.15, 'triangle'), 300); // G4
+            setTimeout(() => playTone(523.25, 0.3, 'triangle'), 450); // C5
+        }
+
+        function playIncorrectSound() {
+            // Gentle sliding down boing sound
+            setTimeout(() => playTone(220.00, 0.2, 'sawtooth'), 0); // A3
+            setTimeout(() => playTone(146.83, 0.4, 'sawtooth'), 180); // D3
+        }
+
+        function playCountingChirp(index) {
+            // Rising pitch corresponding to counting tap
+            const baseFreq = 300 + (index * 40);
+            playTone(baseFreq, 0.12, 'sine');
+        }
+
+        // GAME STATE MANAGEMENT
+        const gameLevels = [
+            {
+                story: "Kiko bertemu Sapi Penolong 🐄 yang sedang mengumpulkan apel merah 🍎 manis. Di keranjang kiri ada 2 apel, dan keranjang kanan ada 1 apel. Berapa jumlah seluruh apel Sapi? Yuk bantu Sapi!",
+                emoji: "🍎",
+                numA: 2,
+                numB: 1,
+                choices: [2, 3, 4],
+                correct: 3,
+                animalSound: "Mooo! 🐄"
+            },
+            {
+                story: "Petok-petok! Ayam Indah 🐔 sedang bingung mencari anak-anaknya yang asyik bermain. Ada 3 anak ayam kuning di dekat batu, dan datang lagi 2 anak ayam kuning berlari kecil. Berapa total semua anak ayam?",
+                emoji: "🐥",
+                numA: 3,
+                numB: 2,
+                choices: [4, 5, 6],
+                correct: 5,
+                animalSound: "Petok-Petok! 🐔"
+            },
+            {
+                story: "Uuu-aa-aa! Miko si Monyet 🐒 sedang memanen pisang di pohon tinggi. Miko meletakkan 4 pisang di atas daun kelapa, dan mengambil lagi 3 pisang segar. Coba hitung berapa pisang lezat milik Miko seluruhnya?",
+                emoji: "🍌",
+                numA: 4,
+                numB: 3,
+                choices: [6, 7, 8],
+                correct: 7,
+                animalSound: "Uuu-Aa-Aa! 🐒"
+            },
+            {
+                story: "Muuu! Rusa Sahabat Kiko 🦌 sedang memetik bunga cantik 🌸 di tepi sungai jernih. Ada 5 bunga pink harum yang sudah dipetik, lalu rusa memetik lagi 3 bunga yang sangat indah. Berapa seluruh bunganya?",
+                emoji: "🌸",
+                numA: 5,
+                numB: 3,
+                choices: [7, 8, 9],
+                correct: 8,
+                animalSound: "Groook-Groook! 🦌"
+            },
+            {
+                story: "Kwek-kwek! Keluarga bebek lucu 🦆 sedang berenang gembira membentuk formasi berbaris. Ada 6 bebek besar berenang di depan, lalu ada 4 bebek kecil mengekor di belakang. Wah, ramai sekali! Berapa jumlah semua bebek di kolam?",
+                emoji: "🦆",
+                numA: 6,
+                numB: 4,
+                choices: [8, 9, 10],
+                correct: 10,
+                animalSound: "Kwek-Kwek! 🦆"
+            }
+        ];
+
+        let state = {
+            playerName: "Teman Hebat",
+            currentLevel: 0,
+            stars: 0,
+            attempts: 0,
+            userTapCount: 0 // Track interactive counting touches
+        };
+
+        // CONFETTI PARTY SYSTEM
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        let confetti = [];
+        let animationFrameId = null;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        function createConfetti() {
+            resizeCanvas();
+            confetti = [];
+            const colors = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6', '#ef4444'];
+            for (let i = 0; i < 60; i++) {
+                confetti.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 4,
+                    d: Math.random() * canvas.height,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.random() * 10 - 5,
+                    tiltAngleIncremental: Math.random() * 0.07 + 0.02,
+                    tiltAngle: 0
+                });
+            }
+        }
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let remaining = false;
+            confetti.forEach((p, index) => {
+                p.tiltAngle += p.tiltAngleIncremental;
+                p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                p.tilt = Math.sin(p.tiltAngle - index / 3) * 15;
+
+                if (p.y <= canvas.height) {
+                    remaining = true;
+                }
+
+                ctx.beginPath();
+                ctx.lineWidth = p.r;
+                ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+                ctx.stroke();
+            });
+
+            if (remaining) {
+                animationFrameId = requestAnimationFrame(drawConfetti);
+            }
+        }
+
+        function startConfetti() {
+            cancelAnimationFrame(animationFrameId);
+            createConfetti();
+            drawConfetti();
+        }
+
+        // SCREEN UTILITIES
+        function showScreen(screenId) {
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('gameplayScreen').classList.add('hidden');
+            document.getElementById('feedbackScreen').classList.add('hidden');
+            document.getElementById('victoryScreen').classList.add('hidden');
+            
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        // START GAME
+        function startGame() {
+            initAudio();
+            const input = document.getElementById('playerNameInput');
+            if (input.value.trim() !== "") {
+                state.playerName = input.value.trim();
+            } else {
+                state.playerName = "Pemberani";
+            }
+            
+            state.currentLevel = 0;
+            state.stars = 0;
+            updateStarsDisplay();
+            
+            loadLevel();
+            showScreen('gameplayScreen');
+            playTone(523.25, 0.15, 'sine');
+            setTimeout(() => playTone(659.25, 0.15, 'sine'), 120);
+        }
+
+        function updateStarsDisplay() {
+            document.getElementById('starCounter').textContent = state.stars;
+        }
+
+        // LOAD QUESTION & RENDER VISUAL ITEMS
+        function loadLevel() {
+            const currentQuest = gameLevels[state.currentLevel];
+            state.attempts = 0;
+            state.userTapCount = 0;
+            
+            // Set narrative header info
+            document.getElementById('levelBadge').textContent = `Tantangan Ke-${state.currentLevel + 1}`;
+            document.getElementById('kikoDialogue').innerHTML = `Hai <strong>${state.playerName}</strong>! ${currentQuest.story}`;
+            
+            // Render interactive count helper text
+            document.getElementById('countHelperText').textContent = "Ketuk gambar di bawah untuk berhitung bersama Kiko! 👇";
+
+            // Render group A
+            const setAContainer = document.getElementById('setA');
+            setAContainer.innerHTML = '';
+            for (let i = 1; i <= currentQuest.numA; i++) {
+                const item = createInteractiveItem(currentQuest.emoji, i);
+                setAContainer.appendChild(item);
+            }
+
+            // Render group B
+            const setBContainer = document.getElementById('setB');
+            setBContainer.innerHTML = '';
+            for (let i = 1; i <= currentQuest.numB; i++) {
+                // Item order starts after setA
+                const totalOffset = currentQuest.numA + i;
+                const item = createInteractiveItem(currentQuest.emoji, totalOffset);
+                setBContainer.appendChild(item);
+            }
+
+            // Render options
+            const choicesContainer = document.getElementById('choicesContainer');
+            choicesContainer.innerHTML = '';
+            currentQuest.choices.forEach(val => {
+                const btn = document.createElement('button');
+                btn.onclick = () => submitAnswer(val);
+                btn.className = "bg-gradient-to-b from-yellow-300 to-amber-400 hover:from-yellow-400 hover:to-amber-500 text-amber-950 font-bold text-3xl py-4 rounded-2xl shadow-md border-b-4 border-amber-600 transform active:scale-90 transition flex justify-center items-center title-font min-h-[70px]";
+                btn.innerHTML = `${val}`;
+                choicesContainer.appendChild(btn);
+            });
+        }
+
+        // Generate individual clickable emojis with popping counter bubble
+        function createInteractiveItem(emoji, index) {
+            const wrapper = document.createElement('div');
+            wrapper.className = "relative cursor-pointer select-none active:scale-95 transition flex justify-center items-center p-2 rounded-xl bg-amber-100/30 hover:bg-amber-100/70 border border-transparent hover:border-amber-300";
+            
+            const emojiEl = document.createElement('span');
+            emojiEl.className = "text-3xl filter drop-shadow transition duration-150 block transform";
+            emojiEl.textContent = emoji;
+            wrapper.appendChild(emojiEl);
+
+            const badge = document.createElement('div');
+            badge.className = "absolute -top-1 -right-1 w-5 h-5 bg-green-500 text-white rounded-full flex items-center justify-center text-[10px] font-bold opacity-0 transition duration-150 scale-50";
+            badge.textContent = index;
+            wrapper.appendChild(badge);
+
+            wrapper.onclick = () => {
+                // Animate bounce
+                emojiEl.classList.add('animate-wiggle');
+                setTimeout(() => emojiEl.classList.remove('animate-wiggle'), 500);
+
+                // Reveal number badge
+                badge.classList.remove('opacity-0', 'scale-50');
+                badge.classList.add('opacity-100', 'scale-100');
+
+                // Play custom synthesized counts
+                playCountingChirp(index);
+
+                // Dynamically update Kiko instructions helper text
+                state.userTapCount = Math.max(state.userTapCount, index);
+                document.getElementById('countHelperText').innerHTML = `Hore! Kamu sudah menunjuk sampai <strong class="text-green-600 text-lg">${state.userTapCount}</strong>! 🌟`;
+            };
+
+            return wrapper;
+        }
+
+        // ANSWER ASSESSMENT AND FEEDBACK SYSTEM
+        function submitAnswer(chosenValue) {
+            const currentQuest = gameLevels[state.currentLevel];
+            const isCorrect = (chosenValue === currentQuest.correct);
+            
+            if (isCorrect) {
+                // Correct path
+                playWinSound();
+                startConfetti();
+                state.stars += 1;
+                updateStarsDisplay();
+
+                // Prepare Feedback Card
+                document.getElementById('feedbackEmoji').textContent = "🌟🎉🥳";
+                document.getElementById('feedbackTitle').textContent = "BENAR SEKALI! 🥳";
+                document.getElementById('feedbackTitle').className = "title-font text-3xl text-emerald-600";
+                
+                document.getElementById('feedbackText').innerHTML = `
+                    Suara apa itu? <strong>${currentQuest.animalSound}</strong>! <br>
+                    Wah, ${state.playerName} pintar sekali! ${currentQuest.numA} tambah ${currentQuest.numB} adalah <strong>${currentQuest.correct}</strong>!<br>
+                    Kamu berhak mendapatkan <strong>Bintang Kejora</strong>! 🌟
+                `;
+                
+                document.getElementById('feedbackActionBtn').textContent = "Lanjut Berpetualang! 🐾";
+                showScreen('feedbackScreen');
+            } else {
+                // Incorrect path (friendly, cooperative guidance)
+                playIncorrectSound();
+                state.attempts += 1;
+
+                document.getElementById('feedbackEmoji').textContent = "🦉🌱🎒";
+                document.getElementById('feedbackTitle').textContent = "Waaah, Hampir Tepat! ⭐";
+                document.getElementById('feedbackTitle').className = "title-font text-2xl text-amber-600";
+                
+                if (state.attempts === 1) {
+                    document.getElementById('feedbackText').innerHTML = `
+                        Yuk, kita coba hitung pelan-pelan lagi bersama Kiko, <strong>${state.playerName}</strong>! 😉 <br>
+                        Sentuh setiap buah atau hewan di layar di atas satu per satu ya, lalu coba pilih jawabannya lagi. Kiko selalu mendukungmu! 💕
+                    `;
+                } else {
+                    document.getElementById('feedbackText').innerHTML = `
+                        Kiko bantu ya! 😉 <br>
+                        Ada ${currentQuest.numA} buah ${currentQuest.emoji} ditambah ${currentQuest.numB} buah ${currentQuest.emoji}. <br>
+                        Yuk sentuh semua gambarnya dari awal dan hitung bersama! Kamu pasti bisa! 🌳
+                    `;
+                }
+                
+                document.getElementById('feedbackActionBtn').textContent = "Coba Hitung Lagi! 🔄";
+                showScreen('feedbackScreen');
+            }
+        }
+
+        // NEXT STORY PROGRESSION
+        function nextAction() {
+            const currentQuest = gameLevels[state.currentLevel];
+            const isLatestCorrect = (document.getElementById('feedbackTitle').textContent.includes("BENAR"));
+            
+            if (isLatestCorrect) {
+                // Advance level
+                state.currentLevel += 1;
+                if (state.currentLevel < gameLevels.length) {
+                    loadLevel();
+                    showScreen('gameplayScreen');
+                } else {
+                    // Win state
+                    document.getElementById('finalPlayerName').textContent = state.playerName;
+                    showScreen('victoryScreen');
+                    // Play majestic grand finale fanfare sounds
+                    playWinSound();
+                    setTimeout(() => playTone(659.25, 0.3, 'sine'), 600);
+                    setTimeout(() => playTone(783.99, 0.3, 'sine'), 800);
+                    setTimeout(() => playTone(1046.50, 0.6, 'sine'), 1000);
+                }
+            } else {
+                // Retry step on current level
+                showScreen('gameplayScreen');
+            }
+        }
+
+        // RESET GAME
+        function resetGame() {
+            state.currentLevel = 0;
+            state.stars = 0;
+            state.playerName = "Teman Hebat";
+            document.getElementById('playerNameInput').value = '';
+            updateStarsDisplay();
+            showScreen('welcomeScreen');
+        }
+    </script>
+</body>
+</html>
